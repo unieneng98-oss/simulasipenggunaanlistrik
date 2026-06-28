@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WATT-SMART</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#DBEAFE,#DCFCE7);display:flex;justify-content:center;padding:20px}
+.card{max-width:420px;width:100%;background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.banner{background:linear-gradient(90deg,#2563EB,#22C55E);border-radius:16px;color:#fff;text-align:center;padding:16px}
+.hero{font-size:52px}
+.info,.guide,.result,.observe{border-radius:14px;padding:14px;margin-top:16px}
+.info{background:#EFF6FF;border-left:5px solid #2563EB}
+.guide{background:#F8FAFC}
+.result{background:#F0FDF4}
+.observe{background:#FEFCE8;border-left:5px solid #FACC15}
+label{display:block;font-weight:bold;margin-top:12px}
+select,input{width:100%;padding:11px;border:1px solid #CBD5E1;border-radius:10px;box-sizing:border-box}
+.big{font-size:24px;font-weight:bold;color:#2563EB}
+.status{margin-top:8px;padding:8px;border-radius:10px;text-align:center;font-weight:bold}
+button{width:100%;margin-top:15px;padding:12px;border:none;border-radius:10px;background:#2563EB;color:#fff}
+small{color:#64748B}
+</style></head>
+<body><div class="card">
+<div class="banner"><div class="hero">⚡🏠💡</div><h2>WATT-SMART</h2><div>Smart Energy Challenge</div></div>
+
+<div class="info"><b>ℹ️ Informasi Tarif Listrik</b><br>Tarif listrik pada simulasi ini adalah <b>Rp1.500/kWh</b>.</div>
+
+<div class="guide">
+<b>Petunjuk Penggunaan</b>
+<ol>
+<li>Pilih alat listrik.</li>
+<li>Masukkan daya alat (Watt).</li>
+<li>Masukkan lama pemakaian (Jam).</li>
+<li>Amati perubahan energi dan biaya.</li>
+</ol>
+</div>
+
+<label>🔌 Pilih Alat Listrik</label>
+<select id="alat">
+<option>Lampu</option>
+<option>Kipas Angin</option>
+<option>Televisi</option>
+<option>Kulkas</option>
+<option>Rice Cooker</option>
+</select>
+
+<label>⚡ Daya (Watt)</label>
+<input id="p" type="number" placeholder="Masukkan daya alat">
+
+<label>⏰ Lama Pemakaian (Jam)</label>
+<input id="t" type="number" placeholder="Masukkan lama pemakaian">
+
+<div class="result">
+<h3>Hasil Simulasi</h3>
+<div>Energi Listrik</div>
+<div id="e" class="big">0.00 kWh</div>
+<div>Perkiraan Biaya</div>
+<div id="b" class="big">Rp0</div>
+<div id="s" class="status">🟢 Hemat</div>
+<hr>
+<small><b>Rumus:</b><br>Energi = (Daya × Waktu) ÷ 1000<br>Biaya = Energi × Rp1.500</small>
+</div>
+
+<div class="observe">
+<b>🔍 Coba Amati!</b>
+<ul>
+<li>Apa yang terjadi jika daya listrik diperbesar?</li>
+<li>Apa yang terjadi jika waktu pemakaian diperlama?</li>
+<li>Bagaimana perubahan energi listrik dan biaya listrik?</li>
+</ul>
+<p><i>Diskusikan jawabanmu pada LKPD.</i></p>
+</div>
+
+<button onclick="resetAll()">Reset</button>
+</div>
+<script>
+const tarif=1500,p=document.getElementById('p'),t=document.getElementById('t');
+function hitung(){
+let P=parseFloat(p.value)||0,T=parseFloat(t.value)||0;
+let E=P*T/1000,B=E*tarif;
+e.textContent=E.toFixed(2)+" kWh";
+b.textContent="Rp"+B.toLocaleString("id-ID");
+let txt="🟢 Hemat",bg="#DCFCE7",c="#166534";
+if(E>=5&&E<10){txt="🟡 Sedang";bg="#FEF9C3";c="#854D0E";}
+if(E>=10){txt="🔴 Boros";bg="#FEE2E2";c="#991B1B";}
+s.textContent=txt;s.style.background=bg;s.style.color=c;
+}
+function resetAll(){p.value="";t.value="";hitung();}
+p.oninput=hitung;t.oninput=hitung;hitung();
+</script></body></html>
